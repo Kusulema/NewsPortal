@@ -55,11 +55,9 @@ $base_dir = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\') . '/';
         <hr>
     </footer>
 
-    <script src="jquery-3.1.0.min.js"></script>
-    
-    <script src="bootstrap.min.js"></script>
-    
-    <script src="ajaxupload.3.5.js"></script>
+    <script src="/NewsPortal/jquery-3.1.0.min.js"></script>
+    <script src="/NewsPortal/bootstrap.min.js"></script>
+    <script src="/NewsPortal/ajaxupload.3.5.js"></script>
     
 </body>
 </html>
