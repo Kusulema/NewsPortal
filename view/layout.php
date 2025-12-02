@@ -1,11 +1,26 @@
+<?php
+// PHP-код для автоматического определения базового пути к папке NewsPortal/
+// Результат будет либо '/', либо '/NewsPortal/' (если вы запускаете проект в подпапке)
+$base_dir = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\') . '/';
+?>
 <!DOCTYPE html>
 <html>
 <head>
     <title>NEWSPORTAL</title>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="..." crossorigin="anonymous">
-<link rel="stylesheet" type="text/css" href="style.css">
-    <link href="https://fonts.googleapis.com/css?family=Noto+Serif" rel="stylesheet">
+    
     <meta charset="utf-8">
+    
+    <base href="<?php echo $base_dir; ?>">
+
+    <link rel="stylesheet" href="bootstrap.min.css">
+    
+    <link rel="stylesheet" href="font-awesome.min.css">
+    
+    <link rel="stylesheet" type="text/css" href="style.css">
+    
+    <link rel="stylesheet" type="text/css" href="login.css">
+
+    <link href="https://fonts.googleapis.com/css?family=Noto+Serif" rel="stylesheet">
 </head>
 <body>
 
@@ -17,15 +32,17 @@
                 </a>
                 <ul class="submenu">
                     <?php 
+                        // Обратите внимание: ссылки внутри Controller::AllCategory() 
+                        // также должны быть абсолютными или относительными к $base_dir
                         Controller::AllCategory();
                     ?>
                 </ul>
             </li>
             <li>
-                <a href="/**testerror**">**Info**</a>
+                <a href="testerror">**Info**</a>
             </li>
             <li>
-                <a href="/**7**">**Stardileht**</a>
+                <a href="/">**Stardileht**</a>
             </li>
         </ul>
     </nav>
@@ -44,8 +61,13 @@
 
     <footer>
         <hr>
-        <p style="display:block; text-align:center;">JPTVTR18 2019 a. &copy;</p>
     </footer>
 
+    <script src="jquery-3.1.0.min.js"></script>
+    
+    <script src="bootstrap.min.js"></script>
+    
+    <script src="ajaxupload.3.5.js"></script>
+    
 </body>
 </html>
