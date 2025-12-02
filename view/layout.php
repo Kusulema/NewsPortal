@@ -8,21 +8,17 @@ $base_dir = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\') . '/';
 <html>
 <head>
     <title>NEWSPORTAL</title>
-    
     <meta charset="utf-8">
-    
-    <base href="<?php echo $base_dir; ?>">
-
-    <link rel="stylesheet" href="bootstrap.min.css">
-    
-    <link rel="stylesheet" href="font-awesome.min.css">
-    
-    <link rel="stylesheet" type="text/css" href="style.css">
-    
-    <link rel="stylesheet" type="text/css" href="login.css">
-
-    <link href="https://fonts.googleapis.com/css?family=Noto+Serif" rel="stylesheet">
-</head>
+    <link rel="stylesheet" href="/NewsPortal/bootstrap.min.css">
+    <link rel="stylesheet" href="/NewsPortal/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="/NewsPortal/style.css">
+    <link rel="stylesheet" type="text/css" href="/NewsPortal/login.css">
+    </head>
+<body>
+    <script src="/NewsPortal/jquery-3.1.0.min.js"></script>
+    <script src="/NewsPortal/bootstrap.min.js"></script>
+    <script src="/NewsPortal/ajaxupload.3.5.js"></script>
+</body>
 <body>
 
     <nav class="one">
