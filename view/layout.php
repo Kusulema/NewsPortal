@@ -15,11 +15,6 @@ $base_dir = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\') . '/';
     <link rel="stylesheet" type="text/css" href="/NewsPortal/login.css">
     </head>
 <body>
-    <script src="/NewsPortal/jquery-3.1.0.min.js"></script>
-    <script src="/NewsPortal/bootstrap.min.js"></script>
-    <script src="/NewsPortal/ajaxupload.3.5.js"></script>
-</body>
-<body>
 
     <nav class="one">
         <ul class="topmenu">
