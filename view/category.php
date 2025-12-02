@@ -1,0 +1,8 @@
+<?php
+foreach($arr as $value) {
+    echo "<li class='submenuunit'><a href='all'>ALL</a></li><br>"; // Вывод ссылки "ALL"
+    echo "<li class='submenuunit'>";
+    echo "<a href='category?id=".$value['id']."'>".$value['name']."</a>";
+    echo "</li><br>";
+}
+?>
