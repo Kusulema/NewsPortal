@@ -1,4 +1,5 @@
 <?php
+$baseUrl = '/NewsPortal/';
 // PHP-код для автоматического определения базового пути к папке NewsPortal/
 // Результат будет либо '/', либо '/NewsPortal/' (если вы запускаете проект в подпапке)
 $base_dir = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\') . '/';
