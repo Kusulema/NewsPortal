@@ -19,15 +19,15 @@ class Database {
 
 
 function connect() {
-    // Удаляем if ($this->conn)
+    if ($this->conn)
     try {
-        $this->conn = new PDO('mysql:host=' .$this->host.';dbname='.$this->baseName.'',$this->user, $this->password, array(PDO::MYSQL_ATTR_INIT_COMMAND => 'SET NAMES utf8'));
+        $this->conn = new PDO('mysql:host='.$this->host.';dbname='.$this->baseName.'',$this->user, $this->password, array(PDO::MYSQL_ATTR_INIT_COMMAND => 'SET NAMES utf8'));
     }
     catch (Exception $e) {
         // Проверяем, запущена ли MySQL и существует ли база данных 'newsportal'
         die('Connection failed: ' . $e->getMessage());
     }
-    
+
     // Возвращаем объект соединения
     return $this->conn;
 }

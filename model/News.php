@@ -27,7 +27,7 @@ class News {
 
     // Получает одну новость по ID
     public static function getNewsByID($id) {
-        $query = "SELECT * FROM news WHERE id='".(string)$id."'";
+        $query = "SELECT * FROM news WHERE id=".(string)$id;
         $db = new Database();
         $n = $db->getOne($query);
         return $n;

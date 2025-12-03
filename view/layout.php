@@ -9,37 +9,32 @@ $base_dir = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\') . '/';
 <head>
     <title>NEWSPORTAL</title>
     <meta charset="utf-8">
-    <link rel="stylesheet" href="/NewsPortal/bootstrap.min.css">
-    <link rel="stylesheet" href="/NewsPortal/font-awesome.min.css">
-    <link rel="stylesheet" type="text/css" href="/NewsPortal/style.css">
-    <link rel="stylesheet" type="text/css" href="/NewsPortal/login.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <link href="https://fonts.googleapis.com/css?family=Noto+Serif" rel="stylesheet">
+    <meta charset="utf-8">
     </head>
 <body>
 
     <nav class="one">
         <ul class="topmenu">
-            <li>
-                <a href="#">
-                    **Kатегоориад** <i class="fa fa-angle-down"></i>
-                </a>
+            <li><a href="#">Kategooriad<i class="fa fa-angle-down"></i></a>
                 <ul class="submenu">
                     <?php 
-                        // Обратите внимание: ссылки внутри Controller::AllCategory() 
-                        // также должны быть абсолютными или относительными к $base_dir
                         Controller::AllCategory();
                     ?>
                 </ul>
             </li>
             <li>
-                <a href="testerror">**Info**</a>
+                <a href="testerror">Info</a>
             </li>
             <li>
-                <a href="/">**Stardileht**</a>
+                <a href="./">Stardileht</a>
             </li>
         </ul>
     </nav>
 
-    <section class="section">
+    <section>
         <div class="divBox">
             <?php 
                 if (isset($content)) {
@@ -53,11 +48,13 @@ $base_dir = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\') . '/';
 
     <footer>
         <hr>
+        <p style="display:block; text-aligin:center;">JKTV24 2026 a. &copy</p>
+        </body>
     </footer>
 
     <script src="/NewsPortal/jquery-3.1.0.min.js"></script>
     <script src="/NewsPortal/bootstrap.min.js"></script>
     <script src="/NewsPortal/ajaxupload.3.5.js"></script>
     
-</body>
+
 </html>
