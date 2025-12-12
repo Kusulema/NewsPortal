@@ -9,28 +9,39 @@ class Database {
     function __construct() {
         $this->host = 'localhost';
         $this->user = 'root';
-        $this->password = '';
-        $this->baseName = 'newsportal';
-        $this->connect();}
+        $this->password = ''; // ПРОВЕРЬТЕ, что пароль для root в XAMPP пустой!
+        $this->baseName = 'newsportal'; // ПРОВЕРЬТЕ, что такая БД существует!
+        $this->connect();
+    }
 
     function __destruct() {
-        $this->disconnect();}
-
-
-
-function connect() {
-    if ($this->conn)
-    try {
-        $this->conn = new PDO('mysql:host='.$this->host.';dbname='.$this->baseName.'',$this->user, $this->password, array(PDO::MYSQL_ATTR_INIT_COMMAND => 'SET NAMES utf8'));
-    }
-    catch (Exception $e) {
-        // Проверяем, запущена ли MySQL и существует ли база данных 'newsportal'
-        die('Connection failed: ' . $e->getMessage());
+        $this->disconnect();
     }
 
-    // Возвращаем объект соединения
-    return $this->conn;
-}
+
+    function connect() {
+        // Условие 'if ($this->conn)' не нужно, если метод вызывается только один раз
+        // из конструктора, когда $this->conn всегда null.
+        // Если вы хотите избежать повторного подключения, логика должна быть такой:
+        if ($this->conn == null) {
+            try {
+                // Если XAMPP использует другой порт (например, 33060), нужно указать его
+                $dsn = 'mysql:host='.$this->host.';dbname='.$this->baseName;
+                
+                $this->conn = new PDO($dsn, $this->user, $this->password, array(PDO::MYSQL_ATTR_INIT_COMMAND => 'SET NAMES utf8'));
+                // Установка режима ошибок PDO
+                $this->conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+            } catch (Exception $e) {
+                // Если подключение не удалось, здесь будет выведено сообщение, 
+                // и выполнение скрипта остановится.
+                die('Connection failed: ' . $e->getMessage());
+            }
+        }
+        
+        // Возвращаем объект соединения
+        return $this->conn;
+    }
 
 
     function disconnect() {
@@ -40,6 +51,7 @@ function connect() {
     }
 
     function getOne($query) {
+        // Ошибка возникала здесь, потому что $this->conn был null
         $stmt = $this->conn->prepare($query);
         $stmt->execute();
         $stmt->setFetchMode(PDO::FETCH_ASSOC);
@@ -61,3 +73,4 @@ function connect() {
     }
 
 }
+?>

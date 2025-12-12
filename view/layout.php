@@ -46,15 +46,9 @@ $base_dir = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\') . '/';
         </div>
     </section>
 
-    <footer>
         <hr>
-        <p style="display:block; text-aligin:center;">JKTV24 2026 a. &copy</p>
+        <p style="display:block; text-align:center;">JKTV24 2026 a. &copy</p>
         </body>
-    </footer>
 
-    <script src="/NewsPortal/jquery-3.1.0.min.js"></script>
-    <script src="/NewsPortal/bootstrap.min.js"></script>
-    <script src="/NewsPortal/ajaxupload.3.5.js"></script>
-    
 
 </html>
