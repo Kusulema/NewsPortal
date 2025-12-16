@@ -35,5 +35,34 @@ class Controller {
     public static function error404() {
         include_once 'view/error404.php';
     }
+
+        public static function InsertComment($c, $id) {
+        Comments::InsertComment($c, $id);
+        //self::NewsByID($id); // Перезагрузка новости с новыми комментариями
+        header('Location:news?id='.$id.'#ctable');
+    }
+
+    
+// список комментариев
+public static function Comments($newsid){
+    $arr = Comments::getCommentByNewsID($newsid);
+    ViewComments::CommentsByNews($arr);
+}
+
+
+//KOичECTRO комментарие K HOBOSTи
+public static function CommentsCount ($newsid){
+    $arr = Comments::getCommentsCountByNewsID($newsid);
+    ViewComments::CommentsCount($arr);
+}
+
+// ссылка - переход к списку комментариев
+public static function CommentsCountWithAncor($newsid) { 
+    $arr = Comments::getCommentsCountByNewsID($newsid);
+    ViewComments::CommentsCountWithAncor ($arr);
+}
+
+
+
 }
 ?>

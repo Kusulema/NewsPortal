@@ -67,7 +67,7 @@ class Database {
         return $response;
     }
 
-    function execute($query) {
+    function executeRun($query) {
         $response = $this->conn->exec($query);
         return $response;
     }
